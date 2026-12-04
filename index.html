@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="從 GitHub 字體資料集載入 SVG，展示工整字體變形成潦草字體。">
+    <title>InkTrace 字體展示</title>
+    <link rel="stylesheet" href="./css/style.css?v=20261204-3">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/MorphSVGPlugin3.min.js"></script>
+    <script src="./config.js"></script>
+</head>
+<body>
+    <section class="original-showcase" aria-label="原始文字展示">
+        <div class="expand" id="phraseHorizontal">
+            <p><span class="phrase-line" data-phrase="去南湖會經過">去南湖會經過</span></p>
+            <p><span class="phrase-line" data-phrase="三國一帶">三國一帶</span></p>
+        </div>
+        <div class="expand verti" id="phraseVertical">
+            <p><span class="phrase-line" data-phrase="去南湖會經過">去南湖會經過</span></p>
+            <p><span class="phrase-line" data-phrase="三國一帶">三國一帶</span></p>
+        </div>
+    </section>
+
+    <header class="page-header">
+        <div>
+            <p class="eyebrow"></p>
+            <h1>字體變形展示</h1>
+            <p class="subtitle">選擇稿紙種類，觀看字體變形</p>
+        </div>
+    </header>
+
+    <section class="selection-panel" aria-label="字體種類選擇">
+        <label for="categorySelect">選擇字體種類</label>
+        <select id="categorySelect" disabled>
+            <option value="">正在搜尋資料夾…</option>
+        </select>
+        <span id="selectionCount" class="selection-count">顯示該種類全部的字，每行 7 個</span>
+    </section>
+
+    <section class="status-panel" aria-live="polite">
+        <p id="statusText">載入字體資料集…</p>
+        <p id="statusDetail" class="status-detail"></p>
+    </section>
+
+    <main id="gallery" class="svg-gallery" aria-label="字體變形展示"></main>
+    <script src="./js/script.js?v=20261204-3"></script>
+</body>
+</html>

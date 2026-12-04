@@ -1,0 +1,205 @@
+* { box-sizing: border-box; }
+
+/* 你的手寫字體 */
+@font-face {
+    font-family: 'Merge';
+    src: url('../fonts/Merge.ttf') format('truetype');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'annieFm_expand';
+    src: url('../fonts/annieFm_expand.woff2') format('woff2'),
+         url('../fonts/annieFm_expand.ttf') format('truetype');
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+    font-family: Inter, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: #f5f6f8;
+    color: #20242b;
+}
+
+body { margin: 0; padding: 24px clamp(12px, 3vw, 40px); }
+
+/* 保留助教原始專案的「去南湖會經過／三國一帶」展示區 */
+.original-showcase {
+    max-width: 1440px;
+    min-height: 190px;
+    margin: 0 auto 28px;
+    padding: 12px 8px 22px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 28px;
+    border-bottom: 1px solid #e4e7eb;
+}
+.expand {
+    color: #222;
+    font-family:
+        'Merge',
+        'annieFm_expand',
+        sans-serif;
+    font-size: 48pt;
+    line-height: 1.3;
+}
+.expand p { margin: 0; }
+.expand.verti {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 48pt;
+    line-height: 1.25;
+}
+.phrase-line { display: inline; }
+.phrase-glyph {
+    display: inline-block;
+    width: .96em;
+    height: .96em;
+    vertical-align: -.08em;
+    overflow: visible;
+}
+.phrase-fallback {
+    font-family:
+        'Merge',
+        'annieFm_expand',
+        sans-serif;
+}
+
+.page-header {
+    max-width: 1440px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+}
+.eyebrow { margin: 0 0 8px; color: #777f8c; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+h1 { margin: 0; font-size: clamp(27px, 4vw, 40px); letter-spacing: .04em; }
+.subtitle { margin: 8px 0 0; color: #69717e; }
+button {
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 9px;
+    padding: 12px 18px;
+    background: #20242b;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+button:hover { background: #414956; }
+button:disabled { opacity: .5; cursor: wait; }
+
+.selection-panel {
+    max-width: 1440px;
+    margin: 0 auto 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border: 1px solid #e1e4e9;
+    border-radius: 10px;
+    background: #fff;
+}
+.selection-panel label { font-size: 14px; font-weight: 700; }
+.selection-panel select {
+    min-width: 220px;
+    max-width: 100%;
+    padding: 10px 38px 10px 12px;
+    border: 1px solid #cfd5dd;
+    border-radius: 8px;
+    background: #fff;
+    color: #20242b;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+.selection-panel select:disabled { opacity: .6; cursor: wait; }
+.selection-count { color: #737c89; font-size: 12px; }
+
+.status-panel {
+    max-width: 1440px;
+    margin: 0 auto 18px;
+    padding: 12px 16px;
+    border: 1px solid #e1e4e9;
+    border-radius: 10px;
+    background: #fff;
+}
+.status-panel p { margin: 0; font-size: 14px; }
+.status-detail { margin-top: 5px !important; color: #737c89; font-size: 12px !important; }
+
+/* 固定每行 7 個欄位，總數 56 個，剛好 8 行 */
+.svg-gallery {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+.svg-card {
+    display: flex;
+    min-width: 0;
+    min-height: 145px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 9px 6px;
+    border: 1px solid #e4e7eb;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(20 30 50 / 3%);
+}
+.svg-card figcaption {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: clamp(13px, 1.5vw, 21px);
+    font-weight: 650;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+}
+.glyph-svg { display: block; width: 100%; max-width: 104px; height: 100px; overflow: visible; }
+footer { max-width: 1440px; margin: 24px auto 0; color: #89919c; font-size: 12px; text-align: center; }
+
+@media (max-width: 700px) {
+    body { padding: 16px 8px 22px; }
+    .original-showcase { min-height: 140px; gap: 12px; margin-bottom: 20px; }
+    .expand { font-size: clamp(23px, 6vw, 38px); }
+    .expand.verti { font-size: clamp(21px, 5.5vw, 34px); }
+    .page-header { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .page-header button { width: 100%; }
+    .selection-panel { gap: 9px; padding: 11px; }
+    .selection-panel select { min-width: 0; flex: 1 1 100%; }
+    .svg-gallery { gap: 6px; }
+    .svg-card { min-height: 90px; padding: 5px 2px; gap: 4px; border-radius: 7px; }
+    .svg-card figcaption { font-size: clamp(11px, 3vw, 15px); }
+    .glyph-svg { height: clamp(44px, 12vw, 68px); }
+}
+
+/* 聲調、標點等小符號的名稱提示 */
+.caption-hint {
+    margin-left: .35em;
+    color: #737c89;
+    font-size: .62em;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* 無限捲動：畫面外的字卡跳過繪製，減少上千張卡片時的負擔 */
+.svg-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 145px;
+}
+.scroll-sentinel {
+    max-width: 1440px;
+    min-height: 1px;
+    margin: 0 auto;
+    padding: 18px 0;
+    color: #89919c;
+    font-size: 13px;
+    text-align: center;
+}
+.load-more { background: #fff; color: #20242b; border: 1px solid #cfd5dd; }
+.load-more:hover { background: #f0f2f5; }
