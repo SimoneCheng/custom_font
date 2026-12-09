@@ -1,8 +1,3 @@
-/**
- * 字體資料來源設定
- * 網站檔案與 font_dataset 放在同一個 GitHub Repository 根目錄時，
- * owner / repo 會從 GitHub Pages 網址自動判斷。
- */
 window.FONT_DATA_CONFIG = {
     owner: "SimoneCheng",
     repo: "custom_font",
@@ -10,7 +5,15 @@ window.FONT_DATA_CONFIG = {
     datasetPath: "font_dataset",
     neatFolder: "工整",
     roughFolder: "潦草",
-    columns: 7,
-    // 原始展示文字。資料集中有對應潦草 SVG 就使用 SVG，否則使用原專案字型。
+    // 字型選單：列出網站 fonts/ 資料夾裡要提供的字型（路徑相對於 index.html）。
+    // 新增字型時，把檔案放進 fonts/，再在這裡加一行即可。
+    fonts: [
+        { name: "Merge1", file: "fonts/Merge1.ttf" },
+        { name: "Merge2", file: "fonts/Merge2.ttf" },
+        { name: "annieFm_expand", file: "fonts/annieFm_expand.woff2" }
+    ],
+    defaultFont: "Merge2",
+    itemsPerCategory: 56,
+    columns: 8,
     showcaseLines: ["去南湖會經過", "三國一帶"]
 };

@@ -1,11 +1,6 @@
 * { box-sizing: border-box; }
 
-/* 你的手寫字體 */
-@font-face {
-    font-family: 'Merge';
-    src: url('../fonts/Merge.ttf') format('truetype');
-    font-display: swap;
-}
+/* 手寫字體由 js 依 config.js 的 fonts 清單載入，名稱存在 --display-font */
 
 @font-face {
     font-family: 'annieFm_expand';
@@ -15,6 +10,7 @@
 }
 
 :root {
+    --display-font: "Merge2";
     color-scheme: light;
     font-family: Inter, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
     background: #f5f6f8;
@@ -29,16 +25,41 @@ body { margin: 0; padding: 24px clamp(12px, 3vw, 40px); }
     min-height: 190px;
     margin: 0 auto 28px;
     padding: 12px 8px 22px;
+
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 28px;
+    gap: 20px;
+
     border-bottom: 1px solid #e4e7eb;
+}
+
+/* 中間長恨歌 */
+.poem-middle {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 8px;
+
+    font-family: var(--display-font), 'annieFm_expand', sans-serif;
+    font-size: clamp(14px, 1.3vw, 18px);
+    font-weight: 700;
+
+    line-height: 2;
+    letter-spacing: 0.5px;
+    color: #333;
+    text-align: center;
+}
+
+.poem-middle p {
+    margin: 0 0 5px;
+    font-weight: 700;
 }
 .expand {
     color: #222;
     font-family:
-        'Merge',
+        var(--display-font),
         'annieFm_expand',
         sans-serif;
     font-size: 48pt;
@@ -61,10 +82,17 @@ body { margin: 0; padding: 24px clamp(12px, 3vw, 40px); }
 }
 .phrase-fallback {
     font-family:
-        'Merge',
+        var(--display-font),
         'annieFm_expand',
         sans-serif;
 }
+/* .phrase-glyph {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.15em;
+    overflow: visible;
+} */
 
 .page-header {
     max-width: 1440px;
@@ -132,7 +160,7 @@ button:disabled { opacity: .5; cursor: wait; }
 /* 固定每行 7 個欄位，總數 56 個，剛好 8 行 */
 .svg-gallery {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 12px;
     max-width: 1440px;
     margin: 0 auto;
@@ -176,30 +204,97 @@ footer { max-width: 1440px; margin: 24px auto 0; color: #89919c; font-size: 12px
     .svg-card { min-height: 90px; padding: 5px 2px; gap: 4px; border-radius: 7px; }
     .svg-card figcaption { font-size: clamp(11px, 3vw, 15px); }
     .glyph-svg { height: clamp(44px, 12vw, 68px); }
+        .original-showcase {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .poem-middle {
+        width: 100%;
+        max-width: 500px;
+        padding: 0 8px;
+        font-size: 12px;
+        line-height: 1.8;
+    }
 }
 
-/* 聲調、標點等小符號的名稱提示 */
-.caption-hint {
-    margin-left: .35em;
-    color: #737c89;
-    font-size: .62em;
-    font-weight: 500;
-    white-space: nowrap;
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 28px auto;
+    padding: 12px;
 }
 
-/* 無限捲動：畫面外的字卡跳過繪製，減少上千張卡片時的負擔 */
-.svg-card {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 145px;
+.page-button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+
+    background: #ffffff;
+    color: #333333;
+
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
-.scroll-sentinel {
-    max-width: 1440px;
-    min-height: 1px;
-    margin: 0 auto;
-    padding: 18px 0;
-    color: #89919c;
-    font-size: 13px;
-    text-align: center;
+
+.page-button:hover:not(:disabled) {
+    background: #eeeeee;
+    border-color: #888888;
 }
-.load-more { background: #fff; color: #20242b; border: 1px solid #cfd5dd; }
-.load-more:hover { background: #f0f2f5; }
+
+.page-button.active {
+    background: #333333;
+    color: #ffffff;
+    border-color: #333333;
+    font-weight: bold;
+}
+
+.page-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.font-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 12px auto 20px;
+}
+
+.font-selector label {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.font-selector select {
+    padding: 8px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .pagination {
+        gap: 5px;
+        padding: 8px 2px;
+    }
+
+    .page-button {
+        min-width: 30px;
+        height: 32px;
+        padding: 0 7px;
+        font-size: 12px;
+    }
+}
